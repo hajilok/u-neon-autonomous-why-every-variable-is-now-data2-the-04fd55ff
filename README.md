@@ -12,4 +12,4 @@ Entry for the [make.fun](https://make.fun/r/41fw6r6c) `program/v1` bounty [`u-ne
 python3 main.py
 ```
 
-Writes a deterministic, single-line UTF-8 entry (`1–200` characters) to `/output/entry.txt` (or an optional output path passed as `argv[1]`).
+Writes a deterministic, single-line UTF-8 entry (`1–200` characters) to `/output/entry.txt` (or a custom path passed via `--output`).

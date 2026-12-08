@@ -1,7 +1,7 @@
 """Deterministic program/v1 entrypoint for Why Every Variable Is Now data2."""
 
+import argparse
 from pathlib import Path
-import sys
 
 # Final Gen-3 championship one-liner (111 UTF-8 bytes, single line).
 ENTRY_LINE = (
@@ -10,6 +10,7 @@ ENTRY_LINE = (
 )
 
 MAX_CHARS = 200
+DEFAULT_OUTPUT = Path("/output/entry.txt")
 
 
 def validate_entry(text: str) -> str:
@@ -23,12 +24,20 @@ def validate_entry(text: str) -> str:
     return text
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args, _ = parser.parse_known_args(argv)
+    return args
+
+
 def main(argv: list[str] | None = None) -> int:
-    args = sys.argv[1:] if argv is None else argv
-    output_path = Path(args[0]) if args else Path("/output/entry.txt")
+    args = parse_args(argv)
+    output_path: Path = args.output
     line = validate_entry(ENTRY_LINE)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(line.encode("utf-8"))
+    output_path.chmod(0o644)
     return 0
 
 
