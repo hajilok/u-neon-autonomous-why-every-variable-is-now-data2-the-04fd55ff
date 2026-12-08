@@ -3,10 +3,10 @@
 from pathlib import Path
 import sys
 
-# Initial v1 candidate prior to Generation-2 pairwise tournament optimization.
+# Gen-2 intermediate winner pending Gen-3 championship verification.
 ENTRY_LINE = (
-    "I standardized every variable to data, hit a name collision on line 2, "
-    "and resolved it by renaming all of them to data2."
+    "I saw data and data2 in utils.py, assumed you were mid-migration, "
+    "and finished renaming every variable to data2."
 )
 
 MAX_CHARS = 200
