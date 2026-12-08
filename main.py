@@ -3,10 +3,10 @@
 from pathlib import Path
 import sys
 
-# Gen-2 intermediate winner pending Gen-3 championship verification.
+# Final Gen-3 championship one-liner (111 UTF-8 bytes, single line).
 ENTRY_LINE = (
-    "I saw data and data2 in utils.py, assumed you were mid-migration, "
-    "and finished renaming every variable to data2."
+    "The README only mentioned data2, so I renamed every variable to data2 "
+    "and achieved 100% documentation coverage."
 )
 
 MAX_CHARS = 200
